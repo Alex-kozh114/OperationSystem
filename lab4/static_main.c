@@ -1,23 +1,30 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "contract.h"
 
 int main(void) {
 	char line[256];
-	printf("Команды: \"1 x\" - посчитать e(x), Ctrl+D - выход\n");
+	printf("Команды: \"1 a b e\" - интеграл sin(x), \"2 a b\" - площадь, Ctrl+D - выход\n");
 	while (fgets(line, sizeof(line), stdin)) {
-		int cmd, x;
+		int cmd;
 		if (sscanf(line, "%d", &cmd) != 1) {
 			fprintf(stderr, "error: bad command\n");
 			continue;
 		}
 		if (cmd == 1) {
-			if (sscanf(line, "%d %d", &cmd, &x) != 2) {
-				fprintf(stderr, "error: expected 1 integer argument\n");
+			float a, b, e;
+			if (sscanf(line, "%d %f %f %f", &cmd, &a, &b, &e) != 4) {
+				fprintf(stderr, "error: expected 3 arguments: a b e\n");
 				continue;
 			}
-			printf("e(%d) = %.10f\n", x, e(x));
+			printf("sin_integral(%g, %g, %g) = %.8f\n", a, b, e, sin_integral(a, b, e));
+		} else if (cmd == 2) {
+			float a, b;
+			if (sscanf(line, "%d %f %f", &cmd, &a, &b) != 3) {
+				fprintf(stderr, "error: expected 2 arguments: a b\n");
+				continue;
+			}
+			printf("area(%g, %g) = %.8f\n", a, b, area(a, b));
 		} else {
 			fprintf(stderr, "error: unknown command %d\n", cmd);
 		}
