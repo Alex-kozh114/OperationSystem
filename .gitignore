@@ -2,3 +2,7 @@ lab4/dynamic_main
 lab4/static_main
 *.so
 *.o
+capstone/client
+capstone/server
+client.dSYM/
+server.dSYM/
